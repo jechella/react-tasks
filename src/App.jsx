@@ -1,28 +1,35 @@
 import { useState } from "react";
 
+export default function ToggleVisibility() {
+  const [isVisible, setIsVisible] = useState(true);
 
-export default function Counter() {
-const [count, setCount] = useState(0);
+  return (
+    <div
+      style={{
+        fontFamily: "'Cisco Sans', Arial, Helvetica, sans-serif",
+        padding: "20px",
+      }}
+    >
+      <button
+        onClick={() => setIsVisible(!isVisible)}
+        style={{
+          backgroundColor: "#0078D4",   // Cisco blue tone
+          color: "white",
+          border: "none",
+          padding: "12px 24px",
+          fontSize: "18px",             // bigger font
+          cursor: "pointer",
+          borderRadius: "8px",
+        }}
+      >
+        Toggle Text
+      </button>
 
-
-return (
-<div className="flex flex-col items-center gap-4 p-6">
-<h1 className="text-2xl font-bold">click here to Count</h1>
-<div className="text-xl">my Count: {count}</div>
-<div className="flex gap-4">
-<button
-className="px-4 py-2 rounded-2xl shadow bg-gray-100 hover:bg-gray-200"
-onClick={() => setCount(count + 1)}
->
-Increment
-</button>
-<button
-className="px-4 py-2 rounded-2xl shadow bg-gray-100 hover:bg-gray-200"
-onClick={() => setCount(count - 1)}
->
-Decrement
-</button>
-</div>
-</div>
-);
+      {isVisible && (
+        <p style={{ marginTop: "20px", fontSize: "18px" }}>
+          This paragraph appears and disappears when the button is clicked.
+        </p>
+      )}
+    </div>
+  );
 }
